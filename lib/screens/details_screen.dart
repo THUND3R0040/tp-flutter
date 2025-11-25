@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/book.dart';
+import '../services/book_service.dart';
+
 
 class DetailsScreen extends StatefulWidget {
   static const String routeName = "/details";
@@ -16,7 +18,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
   // quantity of this book in stock
   late Book book;
   int quantity = 10;
-
+  final BookService _bookService = BookService();
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -80,28 +82,31 @@ class _DetailsScreenState extends State<DetailsScreen> {
           // 5. Purchase button
           Center(
             child: ElevatedButton.icon(
-              onPressed: quantity > 0
-                  ? () {
-                      setState(() {
-                        quantity--;
-                      });
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            'Purchased 1 copy. Remaining: $quantity',
-                          ),
-                          duration: const Duration(seconds: 1),
+            onPressed: quantity > 0
+                ? () async {
+                    setState(() {
+                      quantity--;
+                    });
+
+                    // Save to database
+                    await _bookService.addBookToBasket(book);
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          'Purchased 1 copy. Remaining: $quantity',
                         ),
-                      );
-                    }
-                  : null,
-              icon: const Icon(Icons.shopping_bag),
-              label: const Text(
-                'Purchase',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
-              ),
+                        duration: const Duration(seconds: 1),
+                      ),
+                    );
+                  }
+                : null,
+            icon: const Icon(Icons.shopping_bag),
+            label: const Text(
+              'Purchase',
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
             ),
-          ),
+          ),)
         ],
       ),
     );

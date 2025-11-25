@@ -4,6 +4,9 @@ import 'home_screen.dart';
 import 'library_screen.dart';
 import '../widgets/custom_drawer.dart';
 import 'my_tab_bar.dart';
+import '../models/book.dart';
+import '../widgets/home_cell.dart';
+import '../services/book_service.dart';
 
 class BasketScreen extends StatelessWidget {
   static const String routeName = "/basket";
@@ -12,10 +15,41 @@ class BasketScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: Text(
-        "Basket screen",
-        style: TextStyle(fontSize: 24),
+    return Scaffold(
+      body: FutureBuilder<List<Book>>(
+        future: BookService().fetchBasketBooks(),
+        builder: (context, snapshot) {
+          // 1. Loading state
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          // 2. Error state
+          if (snapshot.hasError) {
+            return Center(
+              child: Text(
+                "Error: ${snapshot.error}",
+                style: const TextStyle(color: Colors.red),
+              ),
+            );
+          }
+
+          // 3. Data ready
+          final books = snapshot.data ?? [];
+
+          if (books.isEmpty) {
+            return const Center(
+              child: Text("Basket is empty"),
+            );
+          }
+
+          return ListView.builder(
+            itemCount: books.length,
+            itemBuilder: (context, index) {
+              return HomeCell(books[index]);
+            },
+          );
+        },
       ),
     );
   }

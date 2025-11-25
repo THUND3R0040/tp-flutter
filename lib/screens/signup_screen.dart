@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../widgets/custom_input_decoration.dart';
 import 'bottom_nav_screen.dart';
+import '../models/user.dart';
+import '../services/user_service.dart';
 
 class SignUpScreen extends StatefulWidget {
   static const String routeName = "/signup";
@@ -146,7 +148,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 onPressed: () {
                   if (currentKey.currentState!.validate()) {
                     currentKey.currentState!.save();
-
+                    final user = User(fullName: username, email: email);
+                    UserService().saveCurrentUser(user);
                     showDialog(
                       context: context,
                       builder: (context) {
