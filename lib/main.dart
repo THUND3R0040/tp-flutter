@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
+import 'screens/library_screen.dart';
+import 'screens/details_screen.dart';
+import 'screens/bottom_nav_screen.dart';
+import 'screens/my_tab_bar.dart';
+import 'screens/signup_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -19,7 +24,17 @@ class MyApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: HomeScreen(),
+      // initialRoute: SignUpScreen.routeName, 
+      //home: const BottomNavScreen(),
+      initialRoute: SignUpScreen.routeName,
+      routes: {
+        BottomNavScreen.routeName: (context) => const BottomNavScreen(),
+        MyTabBar.routeName: (context) => const MyTabBar(),
+        HomeScreen.routeName: (context) => const HomeScreen(),
+        LibraryScreen.routeName: (context) => const LibraryScreen(),
+        DetailsScreen.routeName: (context) => const DetailsScreen(),
+        SignUpScreen.routeName: (context) => const SignUpScreen(),
+      },
     );
   }
 }

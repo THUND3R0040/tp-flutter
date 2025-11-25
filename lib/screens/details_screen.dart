@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import '../models/book.dart';
 
 class DetailsScreen extends StatefulWidget {
-  final Book book;
+  static const String routeName = "/details";
 
-  const DetailsScreen({super.key, required this.book});
+  final Book? book;
+
+  const DetailsScreen({super.key, this.book});
 
   @override
   State<DetailsScreen> createState() => _DetailsScreenState();
@@ -12,12 +14,20 @@ class DetailsScreen extends StatefulWidget {
 
 class _DetailsScreenState extends State<DetailsScreen> {
   // quantity of this book in stock
+  late Book book;
   int quantity = 10;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // if book was not passed directly, try to get it from named route arguments
+    book = widget.book ?? (ModalRoute.of(context)?.settings.arguments as Book);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.book.name)),
+      appBar: AppBar(title: Text(book.name)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -26,7 +36,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(15),
               child: Image.asset(
-                widget.book.image,
+                book.image,
                 width: 250,
                 height: 300,
                 fit: BoxFit.cover,
@@ -60,7 +70,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
           // 4. Price
           Center(
             child: Text(
-              '${widget.book.price} TND',
+              '${book.price} TND',
               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
           ),

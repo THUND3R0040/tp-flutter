@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import '../models/book.dart';
 import '../widgets/library_cell.dart';
+import '../data/books_data.dart'; // <-- shared books
 import 'details_screen.dart';
 
 class LibraryScreen extends StatelessWidget {
-  final List<Book> books;
+  static const String routeName = "/library";
 
-  const LibraryScreen({super.key, required this.books});
+  const LibraryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // use the same global `books` list
     return Scaffold(
       appBar: AppBar(title: const Text('Library')),
       body: Padding(
@@ -20,7 +22,7 @@ class LibraryScreen extends StatelessWidget {
           ),
           itemCount: books.length,
           itemBuilder: (context, index) {
-            final book = books[index];
+            final Book book = books[index];
             return InkWell(
               onTap: () {
                 Navigator.push(

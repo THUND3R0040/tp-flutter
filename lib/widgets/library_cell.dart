@@ -20,7 +20,7 @@ class LibraryCell extends StatelessWidget {
               child: Image.asset(
                 book.image,
                 width: 100,
-                height: 120,
+                height: 110,
                 fit: BoxFit.cover,
               ),
             ),
